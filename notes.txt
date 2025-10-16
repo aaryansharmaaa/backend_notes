@@ -1,0 +1,437 @@
+What is node js?
+
+Node js is the run time enviorment that allow us to run the java script dirtctly in our system rather then browser.
+
+There are lot of advantages of using node js some of them are as follow.
+
+1. Hevy input output -- Now a days every thing is stored in server so we have to perform hevy input output operation , for that 
+purpose node js is best it can handle hevy imput output easily.
+
+2. Less code foot print -- we can write minimum code , suppose for creating the samll server we can use node js.
+
+3. Asyncronous in nature handle more than one operation at the same time , so blocking of the thread is not going to happen.
+
+
+MODULES
+
+Modules are basically the block of code that we write in our application to write the logic of the program , and we add
+them in different part of our application, we also import them in different part of our application.
+
+
+How we export module from one module to another there are two files index.js and lib.js
+
+
+index.js
+
+const lib=require('./lib.js');        
+
+console.log(lib.sum(2,3))
+console.log(lib.multi(4,5))
+
+
+lib.js
+
+exports.sum(a,b){       exports.multi(a,b) {
+                                     return a*b;
+ return a+b;                           {                            
+}                             
+
+
+These are the two different files and we are exporting all of these thing from one file to anothe this is the commonjs method
+
+
+lib.js
+const add=(a,b)=>{
+    return a+b;
+}
+
+export {add};  //This is the new method es module....
+
+index.js
+
+import {sum} from './lib.js'
+
+
+console.log(sum(2,3));
+
+
+
+FILE SYSTEM fs.
+
+File system is basically the inbulit module that come with node js that allow us to work with files and dicetionary.
+
+const fs=require('fs'); //This is how we require the file system ...
+
+const data=fs.readFileSync('./data.txt','utf-8'); //This is how we use it utf-8 is the type of encoding here this is the asyncronous way
+
+console.log(data);
+
+
+fs.readFile('/demo.txt','utf-8',(err,txt)=>{  //This is the asyncronous way of dealing with files...
+    if(err){
+        throw arr;
+    }
+    else{
+        console.log(txt);
+    }
+})
+
+
+
+
+HOW TO START
+
+First step install npm
+
+npm init   ----> allow all the information
+
+npm install express --> install the express.
+
+dev dependiency --> those thing that are only used in development enviorment not in the server or production.
+
+npm install nodemon --save-dev  //This is how we install dev dependiency...[not install globally used in project only].
+
+
+
+WEB SERVER 
+
+there is a two way connection when we search somthing on browser.
+
+when client request to server it is request 
+
+it contain   request line ---> What are the kind of request is this (GET , PUT , POST, DELETE) ROutes
+             Headers--> browser name etc
+             Body --> for authentication username, password
+
+
+When server respond it also contain three things 
+
+           request status --> 404,202 
+           Headers-->server express,
+           body -->The html page of the application
+
+
+
+this is how the server is created with the help of Node.js
+
+const http=require("http");
+const fs=require("fs");
+
+const data=fs.readFileSync("./data.json");
+const index=fs.readFileSync('./index.js');
+
+
+const server=http.createServer((req,res)=>{
+         console.log(req.url);
+         res.setHeader("Content-type","application/JSON");// Used to send the json data...
+         res.setHeader("Content-type,"text/HTML);  //Used to sen the static page...
+
+         res.end(index,dart);
+
+})
+
+
+
+EXPRESS JS
+
+Express js is the web framework that was built on the top of node js , it has the more defind way to create backend application
+with less code foot print.
+
+const express=require('express');
+
+const server=express();//This is how the server is created in express js...
+
+server.listen(8080);
+
+
+THIS SI HOW THE GET API ARE MADE....
+
+server.get('./',(req,res)=>{
+    res.sendStatus(202);// Used to send the status...
+    res.send('Hello') //Used to send the html...
+    res.json(data) // Used to send the json data...
+    res.sendFile('path')//Used to send the files....
+})
+
+TYPES OF API , ENDPOINT ....
+
+server.get('/',(req,res)=>{
+    res.json({"type":"Get"});
+})
+
+server.put('/',(req,res)=>{
+    res.json({"type":"put"});
+})
+
+server.post('/',(req,res)=>{
+    res.json({"type":"post"});
+})
+
+server.delete('/',(req,res)=>{
+    res.json({"type":"delete"});
+})
+
+server.patch('/',(req,res)=>{
+    res.json({"type":"patch"});
+})
+
+
+
+MIDDLE WARE --->
+
+Middle ware are the function or block of code that was put between request and responce in an express app
+
+Middle ware help us to add some functionality in our api.
+
+
+server.use((req,res,next)=>{  //This is how the middleware is created...
+    console.log(req.ip,req.hostName);
+    next();
+})
+
+Type of middleware 
+
+1. Application level middleware ---> That middleware that was applied on whole server .
+
+2. Route level middle ware ---> Those middle ware that are applied only on some of the routes.[Not on the whole application]
+
+const auth=(req,res,next)=>{
+    if(req.query.password==='123'){
+        next()
+    }
+    else{
+        res.sensStatus(401);
+    }
+}
+
+server.get('/',auth,(req,res)=>{
+    res.json({"type":"Get"});
+})
+
+3. Builtin middleware ---> bultin middle ware are basically those that are that are already come with express.js
+
+server.use(express.json()) // The example of builtin middleware...
+server.use(express.static('public')) //Used to server the static file ...
+
+
+
+REST API (REPRESENTIANOL STATE TRANSFER)
+
+REST api stand for representation state transfer application programing interface , this was the the termonology used in backend
+to create those api that can perform crud operation smoothly.
+
+GET is used for retreving data.
+
+server.get('/products',(req,res)=>{  //Get api to get all the product...{READ}
+    res.json(product);
+})
+
+server.get('/products/:id',(req,res)=>{  //Get api to get a single data....{READ SINGLE PRODUCT}
+    const id1=req.params.id;
+    const prod=product.find((e)=>e.id===+(id1));
+    res.json(prod);
+})
+
+PUT use for update.
+
+server.put('/products/:id',(req,res)=>{  //This is how the api that was used to update created...
+    const id=+(req.params.id);
+    const finalProd=product.findIndex((e)=>e.id===id);
+    product.splice(finalProd,1,{id:id,...req.body});
+    res.status(201).json();
+})
+
+PATCH use for update but do not over right the other values...
+
+
+What is the differenec between put and patch
+
+Put and patch are the two different method use to update the data in data base but there is a slight difference between them
+
+put is used to replacee the whole data.
+
+patch is use to replace the required data only.
+
+server.patch('/products/:id',(req,res)=>{  //This is how the patch api is made...
+    const id=+(req.params.id);
+    const finalProd=product.findIndex((e)=>e.id===id);
+    const prd=product[finalProd];
+    product.splice(finalProd, 1, { ...prd, ...req.body });
+    res.json();
+})
+
+
+
+POST used for Create.
+
+server.post('/products',(req,res)=>{
+      console.log(req.body);
+      product.push(req.body);
+      res.json();
+})
+
+
+
+DELETE used to perform those operation that are used to delete the data.
+
+
+server.delete('/products/:id',(req,res)=>{  //This si how the delete api is going to work....
+    const id=+(req.params.id);
+    const finalIndex=product.findIndex((e)=>e.id===id);
+    product.splice(finalIndex,1);
+    res.status(200).json(product[finalIndex]);
+})
+
+
+
+MVC(MODEL VIEW CONTROLLERS)
+
+
+M-- Model it is related to the business logic.
+The logic of the program written here.
+
+V-- View is what user is going to see.
+The font end part are created here.
+
+C-- Controller it is the bridge between the model and view.
+The api code is present here.
+
+
+const productRouter=express.Router(). //This is how the router is created...
+
+server.use('/api',productRouter);  //The middleware created here...
+
+productRouter.get('/products',productController.getAllProduct)
+.get('/products/:id',productController.getOneProduct)
+.post('/products',productController.createProduct)
+.put('/products/:id',productController.replaceProduct)
+.patch('/products/:id',productController.updateProduct)
+.delete('/products/:id',productController.deleteProduct);
+
+
+
+MONGODB --Mongo db is the nosql data bse that is used to store the data , not in the form of table , like sql but in the form of JSON, BISON.
+
+
+DB SERVER ---> DATABSE --->  COLLECTION --->     DOCUMENTS
+             UNIVERSITY---> STUDENT,COURSE-->EVERYSTUDENT,EVERYCOURSE
+
+
+open the comand promt 
+
+then type show dbs --->used to show the database.
+
+use db --->used to shift to another database.
+
+show collections -->show the collections....
+
+db.products.find() //Show the entered data...
+
+use ecommerse // This is how the new databsee is create...
+
+db.products.insertOne({object}) //Used to insert one value inside the data base...
+
+db.products.insertMany({many object}) //Used to all multiple product at the same time...
+
+db.products.findOne({cryteria}) // Used to give the cryteria to find one element...
+
+db.product.find({rating:{$gt:4}}) // used to find a single element where rating is greater then 4...
+
+db.products.findOne({rating:{$gt:4},id:{$gt:2}}) //Used to perform and operation... to gave to perticular condition...
+
+db.products.find({$and:[{id:{$gt:4}},rating:{$gt:4.6}]})//This si how the end operation performend properly...
+
+db.products.find({$or:[{id:{$gt:1}},{rating:{$gt:4.5}}]}) //This is how the or operation is performend....
+
+db.products.find({$or:[{id:{$gt:1}},{rating:{$gt:4.5}}]}).sort('price') //Return in the sort based on price..
+
+db.products.find({$or:[{id:{$gt:1}},{rating:{$gt:4.56}}]}).limit(2) //Used to limit the number of element return...
+
+db.products.countDocument()// Tge number of entry in db or number of collection///
+
+db.products.find({'rating':{$gt:4.5}},{'title':1}) //Used to return title only...
+
+db.products.updateOne({'id':1},{$set:{'price':4500}}) //Used to update the value set the price 4500 where id id 1..
+
+db.products.updateMany({id:{$gt:4}},{$set:{price:5000}}); //Used to update multiple entry...
+
+db.products.replaceOne({id:1},{price:5000}) //Used to replace the whole collections...
+
+db.products.deleteOne({id:4}) //Used to delete the id...
+
+db.products.deleteMany({id:{$gt:4}}) //Used to delet multile collections...
+
+
+ENV  //Used to hide the confidential detail from putting them in the cloud or other place....
+
+require('env').config();
+
+console.log(process.env.DB_PASSWORD);
+
+
+MONGOSH --> mongosh is the java script library that allow us to interact with mongodb database.
+
+npm install mongoose // Installing mongoose library
+
+const mongoose=require('mongoose');
+
+main().catch(err=>console.log(err));
+
+async function main(){
+    await mongoose.connect('link of db');
+    console.log("The databse connected");
+}
+
+const productSchema = new Schema({  //This is how we define a new schema...
+  title: { type: String, required: true },
+  descreption: { type: String, required: true },
+  price: { type: Number, required: true },
+  ratting: { type: Number, min: [0,"wrong min ratting"], max: [5,"Wrong max ratting"] },
+  brand: { type: String },
+  category: { type: String },
+  thumbnail: { type: String },
+  images: [String],
+});
+
+exports.Product = mongoose.model("Product", productSchema);  //Use this product in different part of the application to get all product...
+
+
+
+
+How to connect frontend with backend 
+
+const cors=require('cors');
+
+express.use(cors()); //Allow us to use two differenet node server on same machine...
+
+
+INSTALL AXIOS.
+
+npm install axios.
+
+import axios require 'axios';
+
+const getAllProduct=await axios.get('link');// This is how we use axios to get all products...
+console.log(getAllProduct.data);
+
+
+const adProduct=(product)=>{  //Thsi is how we use axios to add another product...
+const addProduct=await axios.post('post',product);
+console.log(addProduct.data);
+}
+
+  to integrate frontend with backens 
+
+  run the comand ------ npn run bulid.
+
+  npm install http-server
+
+  npm install -g http-server //This is how th eserver is created.
+
+  now go to the build directory 
+
+  and run the comand 
+
+  http-server //This will make the directory a server.
+
+  then copy the build folder to the backend folder then set the path for it.
